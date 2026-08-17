@@ -2,10 +2,8 @@ const mongoose = require("mongoose");
 const Farm = require("../models/farmModel");
 
 
-// ================================
-// GET ALL FARMS
-// ================================
 
+// GET ALL FARMS
 const getAllFarms = async (req, res, next) => {
     try {
 
@@ -24,10 +22,8 @@ const getAllFarms = async (req, res, next) => {
 };
 
 
-// ================================
-// GET FARM BY ID
-// ================================
 
+// GET FARM BY ID
 const getFarmById = async (req, res, next) => {
     try {
 
@@ -61,10 +57,8 @@ const getFarmById = async (req, res, next) => {
 };
 
 
-// ================================
-// ADD FARM
-// ================================
 
+// ADD FARM
 const createFarm = async (req, res, next) => {
     try {
 
@@ -102,10 +96,8 @@ const createFarm = async (req, res, next) => {
 };
 
 
-// ================================
-// UPDATE FARM
-// ================================
 
+// UPDATE FARM
 const updateFarm = async (req, res, next) => {
     try {
 
@@ -166,9 +158,9 @@ const updateFarm = async (req, res, next) => {
 };
 
 
-// ================================
+
 // DELETE FARM
-// ================================
+
 
 const deleteFarm = async (req, res, next) => {
     try {
@@ -202,10 +194,6 @@ const deleteFarm = async (req, res, next) => {
     }
 };
 
-
-// ================================
-// EXPORT
-// ================================
 
 module.exports = {
     getAllFarms,
