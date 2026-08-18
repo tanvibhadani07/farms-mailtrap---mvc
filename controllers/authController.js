@@ -1,10 +1,10 @@
-// ================================================
+
 // authController.js
 // Handles: register  -> send 6-digit OTP by email (Mailtrap)
 //          verifyOtp -> confirm the emailed OTP
 //          resendOtp -> send a new OTP
 //          login     -> only allowed once isVerified = true
-// ================================================
+
 
 const crypto = require("crypto");        // built-in Node module, used to hash the OTP before storing it
 const jwt = require("jsonwebtoken");      // used to issue a login token after verification
@@ -12,11 +12,10 @@ const User = require("../models/userModel");
 const sendEmail = require("../utils/sendEmail");
 
 
-// ------------------------------------------------
 // helper: generate a 6-digit numeric OTP + its hashed version
 // We store the HASH in the DB and email the RAW otp.
 // This way, even if the DB leaks, the raw OTPs can't be reused.
-// ------------------------------------------------
+
 const generateOtp = () => {
     // random number between 100000 and 999999 (always 6 digits)
     const rawOtp = crypto.randomInt(100000, 999999).toString();
@@ -30,9 +29,9 @@ const generateOtp = () => {
 };
 
 
-// ================================
+
 // REGISTER USER  ->  POST /api/auth/register
-// ================================
+
 const registerUser = async (req, res, next) => {
     try {
 
@@ -99,10 +98,10 @@ const registerUser = async (req, res, next) => {
 };
 
 
-// ================================
+
 // VERIFY OTP  ->  POST /api/auth/verify-otp
 // body: { email, otp }
-// ================================
+
 const verifyOtp = async (req, res, next) => {
     try {
 
@@ -154,10 +153,10 @@ const verifyOtp = async (req, res, next) => {
 };
 
 
-// ================================
+
 // RESEND OTP  ->  POST /api/auth/resend-otp
 // body: { email }
-// ================================
+
 const resendOtp = async (req, res, next) => {
     try {
 
@@ -204,10 +203,10 @@ const resendOtp = async (req, res, next) => {
 };
 
 
-// ================================
+
 // LOGIN  ->  POST /api/auth/login
 // (blocked until isVerified = true)
-// ================================
+
 const loginUser = async (req, res, next) => {
     try {
 
@@ -248,12 +247,12 @@ const loginUser = async (req, res, next) => {
         res.status(200).json({
             success: true,
             message: "Login successful",
-            token,
             data: {
                 id: user._id,
                 name: user.name,
                 email: user.email
-            }
+            },
+             token
         });
 
     } catch (error) {
